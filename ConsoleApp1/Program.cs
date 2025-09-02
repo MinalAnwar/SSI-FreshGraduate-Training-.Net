@@ -5,23 +5,23 @@ using System.Collections.Generic;
 
 // lets write delegate 
 namespace Practice {
-    public class Program
-    {
-        // Delegate declaration
-    public delegate void ConsoleDelegate(string name);
+        public class Program
+        {
+            // Delegate declaration
+        public delegate void ConsoleDelegate(string name);
 
 
-    // Method that matches the delegate signature so that it can point to it 
-    static void WriteOnConsole(string name)
-    {
-        Console.WriteLine($"Writing passed name in function {name}");
-    }
+        // Method that matches the delegate signature so that it can point to it 
+        static void WriteOnConsole(string name)
+        {
+            Console.WriteLine($"Writing passed name in function {name}");
+        }
 
-    // Method that takes a delegate as an argument to call it through pointer
-    static void CallingFunction(ConsoleDelegate console, string name)
-    {
-        console(name);  // Invoking the delegate
-    }
+        // Method that takes a delegate as an argument to call it through pointer
+        static void CallingFunction(ConsoleDelegate console, string name)
+        {
+            console(name);  // Invoking the delegate
+        }
         public static void Main(string[] args)
         {
             Console.WriteLine("lets make delegate");
