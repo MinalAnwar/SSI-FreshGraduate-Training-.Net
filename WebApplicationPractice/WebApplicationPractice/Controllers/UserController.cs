@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using LibraryManagementActivity;
+using LibraryManagementActivity.Views;
+using LibraryManagementActivity.Models;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -25,13 +26,9 @@ public class UsersController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public IActionResult UpdateUser(int id, [FromBody] User updatedUser)
+    public IActionResult UpdateUser(int id, [FromBody] UpdateUserDto userDto)
     {
-        if (updatedUser == null || id != updatedUser.UserId || string.IsNullOrEmpty(updatedUser.Name))
-        {
-            return BadRequest("Invalid user data.");
-        }
-        _libraryUserService.UpdateUser(id, updatedUser.Name, updatedUser.Email);
+        _libraryUserService.UpdateUser(id, userDto);
         return NoContent();
 
 

@@ -1,0 +1,54 @@
+2025-09-04 11:28:48.717 +05:00 [WRN] Failed to determine the https port for redirect.
+2025-09-04 11:28:48.796 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 11:28:49.263 +05:00 [INF] Listing all users. Total count: 1
+2025-09-04 11:29:15.626 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 11:29:15.639 +05:00 [INF] Attempting to update user with ID: 1
+2025-09-04 11:29:15.759 +05:00 [INF] User with ID: 1 updated successfully.
+2025-09-04 11:29:19.727 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 11:29:19.761 +05:00 [INF] Listing all users. Total count: 1
+2025-09-04 11:29:35.782 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 11:29:35.789 +05:00 [INF] Listing all books. Total count: 0
+2025-09-04 11:29:56.398 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 11:29:56.403 +05:00 [INF] Attempting to add book: new book
+2025-09-04 11:29:56.467 +05:00 [INF] Book 'new book' added successfully with quantity 1
+2025-09-04 11:30:08.239 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 11:30:08.241 +05:00 [INF] Listing all books. Total count: 1
+2025-09-04 11:30:33.083 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 11:30:33.088 +05:00 [INF] Attempting to borrow bookId=1 by userId=1
+2025-09-04 11:30:33.131 +05:00 [INF] Book 'new book' borrowed by minal
+2025-09-04 11:30:39.329 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 11:30:39.330 +05:00 [INF] Listing all books. Total count: 1
+2025-09-04 11:31:13.161 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 11:31:13.162 +05:00 [INF] Attempting to return bookId=1 by userId=1
+2025-09-04 11:31:13.164 +05:00 [ERR] Return failed: This user did not borrow the book.
+System.InvalidOperationException: This user did not borrow the book.
+   at LibraryManagementActivity.Models.Book.ReturnBook(User user) in C:\Users\m.anwar\ssi .net training\WebApplicationPractice\WebApplicationPractice\Model\Book.cs:line 52
+   at LibraryManagementActivity.Views.LibraryBookService.ReturnBook(Int32 bookId, Int32 userId) in C:\Users\m.anwar\ssi .net training\WebApplicationPractice\WebApplicationPractice\Views\LibraryBookService.cs:line 107
+2025-09-04 11:41:06.812 +05:00 [WRN] Failed to determine the https port for redirect.
+2025-09-04 11:41:06.971 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 11:41:07.749 +05:00 [INF] Listing all books. Total count: 1
+2025-09-04 11:41:26.715 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 11:41:26.724 +05:00 [INF] Attempting to return bookId=1 by userId=1
+2025-09-04 11:41:26.841 +05:00 [ERR] An unhandled exception has occurred while executing the request.
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at LibraryManagementActivity.Models.Book.ReturnBook(User user) in C:\Users\m.anwar\ssi .net training\WebApplicationPractice\WebApplicationPractice\Model\Book.cs:line 51
+   at LibraryManagementActivity.Views.LibraryBookService.ReturnBook(Int32 bookId, Int32 userId) in C:\Users\m.anwar\ssi .net training\WebApplicationPractice\WebApplicationPractice\Views\LibraryBookService.cs:line 107
+   at BooksController.ReturnBook(Int32 bookId, Int32 userId) in C:\Users\m.anwar\ssi .net training\WebApplicationPractice\WebApplicationPractice\Controllers\BookController.cs:line 84
+   at lambda_method51(Closure, Object, Object[])
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.SyncActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeActionMethodAsync()
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeNextActionFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)

@@ -1,58 +1,75 @@
-using System;
-using System.Collections.Generic;
+using LibraryManagementActivity.Models;
+using LibraryManagementActivity.Repositories;
 
-namespace LibraryManagementActivity
+namespace LibraryManagementActivity.Views
 {
     public class LibraryUserService : ILibraryUserService
     {
-        private List<User> _users { get; set; }
-        public LibraryUserService()
+        private readonly IUserRepository _userRepository;
+        private readonly ILogger<LibraryUserService> _logger;
+        public LibraryUserService(IUserRepository userRepository,ILogger<LibraryUserService> logger)
         {
-            _users = new List<User>();
+            _userRepository = userRepository;
+            _logger = logger;
+            _logger.LogInformation("LibraryUserService initialized.");
         }
-
         public User AddUser(CreateUserDto user)
         {
-            var existingUser = _users.Find(u => u.Email.Equals(user.Email, StringComparison.OrdinalIgnoreCase));
+            _logger.LogInformation("Attempting to add user: {Email}", user.Email);
+            var existingUser = _userRepository.FindUserByEmail(user.Email);
 
             if (existingUser != null)
             {
+                _logger.LogWarning("User already exists with email: {Email}", user.Email);
                 throw new InvalidOperationException($"A user with email '{user.Email}' already exists.");
             }
-            var newUserId = _users.Count + 1;
-            var newuser = new User(newUserId, user.Name, user.Email);
-            _users.Add(newuser);
-            Console.WriteLine("User added successfully.");
+            var newuser = new User(user.Name, user.Email);
+            _userRepository.AddUser(newuser);
+            _userRepository.Save();
+            _logger.LogInformation("User '{Name}' added successfully with email {Email}", newuser.Name, newuser.Email);
             return newuser;
         }
 
-        public List<User> ListUsers()
+        public List<UserDetailsDto> ListUsers()
         {
-            return _users;
+            _logger.LogInformation("Listing all users. Total count: {Count}", _userRepository.GetAllUsers().Count);
+            return _userRepository.GetAllUsers();
         }
 
-        public User? GetUserById(int userId)
-        {
-            return _users.Find(u => u.UserId == userId);
-        }
 
-        public void UpdateUser(int userId, string name, string email)
+        public void UpdateUser(int userId, UpdateUserDto userDto)
         {
-            var user = GetUserById(userId);
+            _logger.LogInformation("Attempting to update user with ID: {UserId}", userId);
+            var user = _userRepository.GetFullUserById(userId);
             if (user == null)
+            {
+                _logger.LogWarning("User not found with ID: {UserId}", userId);
                 throw new InvalidOperationException("This user is not member of this library.");
-            user.UpdateDetails(name, email);
-            Console.WriteLine("User details updated successfully.");
+            }
+            _userRepository.UpdateUser(user, userDto);
+            _userRepository.Save();
+            _logger.LogInformation("User with ID: {UserId} updated successfully.", userId);
             
+        }
+        
+        public UserDetailsDto? GetUserById(int userId)
+        {
+            _logger.LogInformation("Fetching user with ID: {UserId}", userId);
+            return _userRepository.GetUserById(userId);
         }
         
         public void DeleteUser(int userId)
         {
-            var user = GetUserById(userId);
+            _logger.LogInformation("Attempting to delete user with ID: {UserId}", userId);
+            var user = _userRepository.GetUserById(userId);
             if (user == null)
+            {
+                _logger.LogWarning("User not found with ID: {UserId}", userId);
                 throw new InvalidOperationException("This user is not member of this library.");
-            _users.Remove(user);
-            Console.WriteLine("User deleted successfully.");
+            }
+            _userRepository.DeleteUser(user.UserId);
+            _userRepository.Save();
+            _logger.LogInformation("User with ID: {UserId} deleted successfully.", userId);
         }
 
     }

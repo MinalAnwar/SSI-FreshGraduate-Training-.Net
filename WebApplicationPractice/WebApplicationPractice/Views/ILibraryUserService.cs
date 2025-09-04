@@ -1,15 +1,13 @@
-using System;
-using System.Collections.Generic;
+using LibraryManagementActivity.Models;
 
-namespace LibraryManagementActivity
+namespace LibraryManagementActivity.Views
 {
     public interface ILibraryUserService
     {
         User AddUser(CreateUserDto user);
-        List<User> ListUsers();
-        User? GetUserById(int userId);
-        void UpdateUser(int userId, string name, string email);
-
+        List<UserDetailsDto> ListUsers();
+        UserDetailsDto? GetUserById(int userId);
+        void UpdateUser(int userId, UpdateUserDto userDto);
         void DeleteUser(int userId);
 
     }

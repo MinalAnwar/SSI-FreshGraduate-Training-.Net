@@ -1,27 +1,23 @@
-using System;
 
-namespace LibraryManagementActivity
+namespace LibraryManagementActivity.Models
 {
     public class User
     {
         public int UserId { get; set; }
         public string Name { get; set; }
         public string Email { get; set; }
+        
+        public List<Book> BorrowedBooks { get; set; }
 
-        public User(int userId, string name, string email)
+        public User()
         {
-            UserId = userId;
-            Name = name;
-            Email = email;
+            BorrowedBooks = new List<Book>();
         }
 
-        public void UpdateDetails(string name, string email)
+        public User(string name, string email)
         {
             Name = name;
             Email = email;
-        }
-
-        
-        
+        }        
     }
 }

@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using LibraryManagementActivity;
+using LibraryManagementActivity.Views;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -28,6 +28,20 @@ public class BooksController : ControllerBase
             return NotFound();
         }
         return Ok(book);
+    }
+
+    [HttpPut("{id}")]
+    public IActionResult UpdateBook(int id, [FromBody] UpdateBookDto bookDto)   
+    {
+        try
+        {
+            _libraryBookService.UpdateBook(id,bookDto);
+            return NoContent();
+        }
+        catch (InvalidOperationException ex)
+        {
+            return NotFound(ex.Message);
+        }
     }
 
     [HttpDelete("{id}")]

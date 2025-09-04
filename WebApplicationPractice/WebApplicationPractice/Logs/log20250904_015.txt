@@ -1,0 +1,10 @@
+2025-09-04 11:56:44.421 +05:00 [WRN] Failed to determine the https port for redirect.
+2025-09-04 11:56:44.499 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 11:56:45.131 +05:00 [INF] Listing all books. Total count: 1
+2025-09-04 11:57:01.124 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 11:57:01.148 +05:00 [INF] Listing all users. Total count: 1
+2025-09-04 13:17:33.255 +05:00 [WRN] Failed to determine the https port for redirect.
+2025-09-04 13:17:33.337 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 13:17:33.884 +05:00 [INF] Listing all books. Total count: 1
+2025-09-04 13:17:48.150 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 13:17:48.160 +05:00 [INF] Listing all books. Total count: 1

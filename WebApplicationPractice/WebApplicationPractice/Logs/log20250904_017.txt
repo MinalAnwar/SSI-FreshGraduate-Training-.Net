@@ -1,0 +1,70 @@
+2025-09-04 13:18:16.672 +05:00 [WRN] Failed to determine the https port for redirect.
+2025-09-04 13:18:16.773 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 13:18:17.386 +05:00 [INF] Listing all books. Total count: 1
+2025-09-04 13:18:36.377 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 13:18:36.383 +05:00 [INF] Attempting to delete book with ID 1
+2025-09-04 13:18:36.435 +05:00 [WRN] Delete failed: Book with ID 1 not found.
+2025-09-04 13:18:36.436 +05:00 [ERR] An unhandled exception has occurred while executing the request.
+System.InvalidOperationException: This is not book of this library.
+   at LibraryManagementActivity.Views.LibraryBookService.DeleteBook(Int32 bookId) in C:\Users\m.anwar\ssi .net training\WebApplicationPractice\WebApplicationPractice\Views\LibraryBookService.cs:line 136
+   at BooksController.DeleteBook(Int32 id) in C:\Users\m.anwar\ssi .net training\WebApplicationPractice\WebApplicationPractice\Controllers\BookController.cs:line 50
+   at lambda_method32(Closure, Object, Object[])
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ActionMethodExecutor.SyncActionResultExecutor.Execute(ActionContext actionContext, IActionResultTypeMapper mapper, ObjectMethodExecutor executor, Object controller, Object[] arguments)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeActionMethodAsync()
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeNextActionFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
+--- End of stack trace from previous location ---
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
+   at Swashbuckle.AspNetCore.SwaggerUI.SwaggerUIMiddleware.Invoke(HttpContext httpContext)
+   at Swashbuckle.AspNetCore.Swagger.SwaggerMiddleware.Invoke(HttpContext httpContext, ISwaggerProvider swaggerProvider)
+   at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
+   at Microsoft.AspNetCore.Diagnostics.DeveloperExceptionPageMiddlewareImpl.Invoke(HttpContext context)
+2025-09-04 13:18:44.452 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 13:18:44.453 +05:00 [INF] Attempting to delete book with ID 3
+2025-09-04 13:18:44.649 +05:00 [INF] Book 'new book' with ID 3 deleted.
+2025-09-04 13:18:48.345 +05:00 [INF] LibraryBookService initialized.
+2025-09-04 13:18:48.347 +05:00 [INF] Listing all books. Total count: 0
+2025-09-04 13:18:59.747 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:18:59.764 +05:00 [INF] Listing all users. Total count: 1
+2025-09-04 13:19:26.094 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:19:26.095 +05:00 [INF] Attempting to delete user with ID: 1
+2025-09-04 13:19:26.132 +05:00 [INF] User with ID: 1 deleted successfully.
+2025-09-04 13:19:31.075 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:19:31.077 +05:00 [INF] Listing all users. Total count: 1
+2025-09-04 13:19:37.680 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:19:37.681 +05:00 [INF] Attempting to delete user with ID: 1
+2025-09-04 13:19:37.682 +05:00 [INF] User with ID: 1 deleted successfully.
+2025-09-04 13:19:47.007 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:19:47.013 +05:00 [INF] Listing all users. Total count: 1
+2025-09-04 13:19:57.447 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:19:57.449 +05:00 [INF] Listing all users. Total count: 1
+2025-09-04 13:20:07.846 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:20:07.847 +05:00 [INF] Attempting to delete user with ID: 1
+2025-09-04 13:20:07.848 +05:00 [INF] User with ID: 1 deleted successfully.
+2025-09-04 13:20:10.805 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:20:10.806 +05:00 [INF] Attempting to delete user with ID: 1
+2025-09-04 13:20:10.808 +05:00 [INF] User with ID: 1 deleted successfully.
+2025-09-04 13:20:15.444 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:20:15.446 +05:00 [INF] Listing all users. Total count: 1
+2025-09-04 13:20:37.598 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:20:37.598 +05:00 [INF] Attempting to delete user with ID: 1
+2025-09-04 13:20:37.600 +05:00 [INF] User with ID: 1 deleted successfully.
+2025-09-04 13:20:38.812 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:20:38.812 +05:00 [INF] Attempting to delete user with ID: 1
+2025-09-04 13:20:38.814 +05:00 [INF] User with ID: 1 deleted successfully.
+2025-09-04 13:20:38.981 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:20:38.981 +05:00 [INF] Attempting to delete user with ID: 1
+2025-09-04 13:20:38.984 +05:00 [INF] User with ID: 1 deleted successfully.
+2025-09-04 13:20:39.200 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:20:39.200 +05:00 [INF] Attempting to delete user with ID: 1
+2025-09-04 13:20:39.202 +05:00 [INF] User with ID: 1 deleted successfully.
+2025-09-04 13:22:42.578 +05:00 [WRN] Failed to determine the https port for redirect.
+2025-09-04 13:22:42.707 +05:00 [INF] LibraryUserService initialized.
+2025-09-04 13:22:42.718 +05:00 [INF] Attempting to delete user with ID: 1

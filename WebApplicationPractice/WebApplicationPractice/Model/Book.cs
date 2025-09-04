@@ -1,6 +1,4 @@
-using System;
-
-namespace LibraryManagementActivity
+namespace LibraryManagementActivity.Models
 {
     public class Book 
     {
@@ -10,31 +8,34 @@ namespace LibraryManagementActivity
         public bool IsAvailable { get; set; }
 
         public int Quantity { get; set; }
-
+        
         public List<User> BorrowedBy { get; set; }
 
-        public Book(int bookId, string title, string author, int quantity)
+
+        public Book()
         {
-            BookId = bookId;
+            IsAvailable = true;
+            BorrowedBy = new List<User>();
+        }
+
+        public Book(string title, string author, int quantity)
+        {
+            IsAvailable = true;
+            BorrowedBy = new List<User>();
             Title = title;
             Author = author;
-            IsAvailable = true;
             Quantity = quantity;
-            BorrowedBy = new List<User>();
         }
 
         public void BorrowBook(User user)
         {
             
             if (!IsAvailable || Quantity <= 0)
-            {
                 throw new InvalidOperationException("Book is not available for borrowing.");
-            }
 
             if (BorrowedBy.Any(u => u.UserId == user.UserId))
-            {
                 throw new InvalidOperationException("This user has already borrowed this book.");
-            }
+    
             BorrowedBy.Add(user);
             Quantity--;
 
@@ -47,16 +48,18 @@ namespace LibraryManagementActivity
         
         public void ReturnBook(User user)
         {
-            if (!BorrowedBy.Contains(user))
-            {
-                throw new InvalidOperationException("This user did not borrow the book.");
-            }
+            if (BorrowedBy == null)
+                throw new InvalidOperationException("BorrowedBy list is empty.");
 
-            BorrowedBy.Remove(user);
+            var borrowedUser = BorrowedBy.FirstOrDefault(u => u.UserId == user.UserId);
+
+            if (borrowedUser == null)
+                throw new InvalidOperationException("This user did not borrow the book.");
+
+            BorrowedBy.Remove(borrowedUser);
             Quantity++;
             IsAvailable = true;
-
-            Console.WriteLine($"Book '{Title}' returned by {user.Name}. Quantity now: {Quantity}");
         }
+
     }
 }
